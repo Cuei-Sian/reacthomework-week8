@@ -1,7 +1,10 @@
+import { RouterProvider } from 'react-router';
+import { router } from './router';
+
 function App() {
   return (
     <>
-      <div>week8</div>
+      <RouterProvider router={router} />
     </>
   );
 }
