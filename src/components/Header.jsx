@@ -1,19 +1,31 @@
+import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Link } from 'react-router';
+import { createAsyncGetCart } from '../slice/cartSlice';
+
 function Header() {
+  const carts = useSelector((state) => state.cart.carts); //取得資料
+  const dispatch = useDispatch(); //要做Store的什麼改動
+
+  useEffect(() => {
+    dispatch(createAsyncGetCart());
+  }, [dispatch]);
+
   return (
     <div className="bg-white sticky-top">
       <div className="container">
         <nav className="navbar px-0 navbar-expand-lg navbar-light bg-white">
-          <a
+          <Link
             className="navbar-brand position-absolute"
-            href="./index.html"
+            to="/"
             style={{
               left: '50%',
               transform: 'translate(-50%, -50%)',
               top: '50%',
             }}
           >
-            Navbar
-          </a>
+            焙樂多
+          </Link>
           <button
             className="navbar-toggler"
             type="button"
@@ -31,14 +43,14 @@ function Header() {
           >
             <ul className="navbar-nav">
               <li className="nav-item active">
-                <a className="nav-link ps-0" href="./product.html">
-                  Lorem ipsum
-                </a>
+                <Link className="nav-link ps-0" to="/product">
+                  產品列表
+                </Link>
               </li>
               <li className="nav-item">
-                <a className="nav-link" href="./detail.html">
-                  Lorem ipsum
-                </a>
+                <Link className="nav-link" to="/product/id">
+                  產品詳細
+                </Link>
               </li>
             </ul>
           </div>
@@ -46,9 +58,13 @@ function Header() {
             <a href="#">
               <i className="bi bi-heart-fill me-5"></i>
             </a>
-            <a href="./cart-2.html">
-              <i className="bi bi-cart"></i>
-            </a>
+            <Link to="/cart" className="position-relative">
+              <i className="bi bi-cart-fill">
+                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                  {carts.length}
+                </span>
+              </i>
+            </Link>
           </div>
         </nav>
       </div>
